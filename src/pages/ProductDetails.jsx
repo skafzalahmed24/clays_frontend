@@ -271,7 +271,7 @@ const ProductDetails = () => {
         <div className="min-h-screen bg-body text-text-main pt-[80px]">
             <SEO
                 title={product.name}
-                description={product.description ? product.description.substring(0, 150) : 'Luxury Jewelry from Clarysays'}
+                description={product.description ? product.description.substring(0, 150) : 'Herbal hair care from Clarysays'}
                 image={getImageUrl(product.img)}
                 url={window.location.href}
             />
@@ -333,7 +333,7 @@ const ProductDetails = () => {
                         </div>
 
                         <p className="text-light/70 leading-relaxed mb-8 max-w-xl">
-                            {product.description || `Experience the epitome of luxury with our ${product.name}. Meticulously crafted to perfection.`}
+                            {product.description || `Care for your hair naturally with our ${product.name}, made with herbal ingredients.`}
                         </p>
 
                         <div className="h-px bg-light/10 w-full mb-8"></div>
@@ -414,7 +414,7 @@ const ProductDetails = () => {
                                             {section === 'Product Details' && (
                                                 <ul className="list-disc pl-5 space-y-1">
                                                     {/* <li>SKU: {product.sku || 'N/A'}</li> */}
-                                                    <li>Collection: {product.collection || 'Luxury'}</li>
+                                                    <li>Collection: {product.collection || 'Herbal Care'}</li>
                                                     {(product.attributes?.material || product.material) && <li>Material: {product.attributes?.material || product.material}</li>}
                                                     {(product.attributes?.color || product.color) && <li>Color: {product.attributes?.color || product.color}</li>}
                                                     {product.attributes?.gemType && <li>Gem Type: {product.attributes.gemType}</li>}
@@ -431,7 +431,7 @@ const ProductDetails = () => {
                                             )}
                                             {section === 'Care Instructions' && renderPolicyContent(
                                                 settings?.productPolicies?.care,
-                                                "Keep away from perfumes and sprays. Store in the provided luxury box when not in use."
+                                                "Store in a cool, dry place away from direct sunlight. Close the cap tightly after use."
                                             )}
                                         </div>
                                     </div>

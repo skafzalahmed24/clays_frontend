@@ -7,7 +7,7 @@ export const BRAND_CONFIG = {
   logo: logo,
   meta: {
     title: "Clarysays",
-    description: "Premium herbal hair care products crafted with natural ingredients for healthy, beautiful hair.",
+    description: "Clarysays offers herbal hair oils and hair care products made with natural ingredients for healthy, beautiful hair.",
     image: "https://Clarysays.com/og-image.jpg",
     url: "https://Clarysays.com"
   },

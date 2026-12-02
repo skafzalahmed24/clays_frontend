@@ -31,7 +31,7 @@ const AdminLayout = () => {
 
             <AdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-            <main className="flex-1 ml-0 md:ml-64 p-4 md:p-8 animate-in fade-in duration-500 transition-all duration-300 w-full">
+            <main className="flex-1 min-w-0 ml-0 md:ml-64 p-4 md:p-8 animate-in fade-in duration-500 transition-all duration-300">
                 <div className="">
                     {/* Top Bar / Header */}
                     <div className="sticky top-0 z-30 mb-8 flex justify-between items-center bg-body/95 backdrop-blur-md p-4 md:px-8 md:py-4 border-b border-white/5 -mx-4 -mt-4 md:-mx-8 md:-mt-8 shadow-lg md:shadow-none">

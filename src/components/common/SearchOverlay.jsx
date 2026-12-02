@@ -81,7 +81,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
     };
 
     const labels = settings?.uiLabels?.search || {};
-    const popularTerms = labels.popularTerms?.length > 0 ? labels.popularTerms : ['Rings', 'Gold Necklaces', 'Diamond Earrings', 'Bridal Sets', 'Bracelets'];
+    const popularTerms = labels.popularTerms?.length > 0 ? labels.popularTerms : ['Hair Oil', 'Herbal Oil', 'Hair Care', 'Hair Growth', 'Scalp Care'];
 
     if (!isOpen) return null;
 

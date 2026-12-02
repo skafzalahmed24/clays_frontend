@@ -6,7 +6,7 @@ const SEO = ({ title, description, image, url }) => {
     // const { data: settings } = useGetSettingsQuery(); // No longer needed for SEO
 
     const siteTitle = BRAND_CONFIG.meta.title || "Clarysays";
-    const defaultDescription = BRAND_CONFIG.meta.description || "Clarysays offers a curated collection of dark luxury jewelry, crafted for moments of elegance.";
+    const defaultDescription = BRAND_CONFIG.meta.description || "Clarysays offers herbal hair oils and hair care products made with natural ingredients for healthy, beautiful hair.";
     const defaultImage = BRAND_CONFIG.meta.image || "https://Clarysays.com/og-image.jpg";
     const siteUrl = BRAND_CONFIG.meta.url || "https://Clarysays.com";
 

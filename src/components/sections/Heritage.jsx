@@ -19,10 +19,10 @@ const Heritage = () => {
 
     // Fallback if no content is loaded yet
     const content = heritage || {
-        title: "Mastery in Every Cut",
+        title: "Rooted in Nature",
         subtitle: "Since 1985",
-        description: `Our heritage is built on a foundation of uncompromised quality and artistic vision. Every piece of ${BRAND_CONFIG.brandName} jewelry tells a story of tradition, passion, and the pursuit of perfection.`,
-        description2: "Every gem is hand-selected, cut with mathematical precision, and set in responsibly sourced precious metals designed to endure for generations.",
+        description: `Our heritage is built on a foundation of pure ingredients and herbal wisdom. Every bottle of ${BRAND_CONFIG.brandName} hair oil tells a story of tradition, care, and the goodness of nature.`,
+        description2: "Our herbs and oils are carefully selected and blended to nourish the scalp and support healthy, beautiful hair.",
         image: null,
         link: '/about',
         linkText: 'Read Our Story'

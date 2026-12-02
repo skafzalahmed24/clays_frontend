@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useGetAttributesQuery } from '../store/api/attributeApiSlice';
 import { useGetProductsQuery } from '../store/api/productApiSlice';
+import { usePriceRanges } from '../hooks/usePriceRanges';
 import FilterSidebar from '../components/common/FilterSidebar';
 import PageHeader from '../components/layout/PageHeader';
 import ProductCard from '../components/ui/ProductCard';
@@ -48,6 +49,9 @@ const CategoryDetails = () => {
         setPage(1);
     }, [selectedFilters, sortBy, decodedCategoryName, decodedSubCategoryName]);
 
+    const priceRanges = usePriceRanges();
+    const selectedRange = priceRanges.find(r => r.name === selectedFilters.price?.[0]);
+
     const { data, isLoading } = useGetProductsQuery({
         // If user has modified category filters, use them. Otherwise default to the page's category.
         category: selectedFilters.category && selectedFilters.category.length > 0 ? selectedFilters.category : (category ? category.name : decodedCategoryName),
@@ -56,15 +60,8 @@ const CategoryDetails = () => {
         color: selectedFilters.color,
         material: selectedFilters.material,
         occasion: selectedFilters.occasion,
-        minPrice: selectedFilters.price?.length ?
-            (selectedFilters.price.includes('Under ₹10,000') ? 0 :
-                selectedFilters.price.includes('₹10,000 - ₹20,000') ? 10000 :
-                    selectedFilters.price.includes('₹20,000 - ₹50,000') ? 20000 :
-                        selectedFilters.price.includes('Above ₹50,000') ? 50000 : undefined) : undefined,
-        maxPrice: selectedFilters.price?.length ?
-            (selectedFilters.price.includes('Under ₹10,000') ? 10000 :
-                selectedFilters.price.includes('₹10,000 - ₹20,000') ? 20000 :
-                    selectedFilters.price.includes('₹20,000 - ₹50,000') ? 50000 : undefined) : undefined,
+        minPrice: selectedRange?.min,
+        maxPrice: selectedRange?.max,
         sort: sortBy === 'price-low' ? 'price' : sortBy === 'price-high' ? '-price' : '-createdAt',
         limit: 12,
         pageNumber: page
@@ -105,8 +102,8 @@ const CategoryDetails = () => {
 
     const pageTitle = decodedSubCategoryName || category.name;
     const pageSubtitle = decodedSubCategoryName 
-        ? `Explore our curated collection of ${decodedSubCategoryName.toLowerCase()}, crafted for moments of elegance.`
-        : `Explore our curated collection of ${category.name.toLowerCase()}, crafted for moments of elegance.`;
+        ? `Explore our curated collection of ${decodedSubCategoryName.toLowerCase()}, made with natural ingredients for healthy, beautiful hair.`
+        : `Explore our curated collection of ${category.name.toLowerCase()}, made with natural ingredients for healthy, beautiful hair.`;
 
     return (
         <div className="pt-0 min-h-screen bg-body">

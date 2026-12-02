@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useGetPageQuery } from '../store/api/contentApiSlice';
 import { useGetProductsQuery } from '../store/api/productApiSlice';
+import { usePriceRanges } from '../hooks/usePriceRanges';
 import FilterSidebar from '../components/common/FilterSidebar';
 import PageHeader from '../components/layout/PageHeader';
 import ProductCard from '../components/ui/ProductCard';
@@ -18,16 +19,10 @@ const Offers = () => {
     const [page, setPage] = useState(1);
 
     // Derived filters
-    const minPrice = selectedFilters.price?.length ?
-        (selectedFilters.price.includes('Under ₹10,000') ? 0 :
-            selectedFilters.price.includes('₹10,000 - ₹20,000') ? 10000 :
-                selectedFilters.price.includes('₹20,000 - ₹50,000') ? 20000 :
-                    selectedFilters.price.includes('Above ₹50,000') ? 50000 : undefined) : undefined;
-
-    const maxPrice = selectedFilters.price?.length ?
-        (selectedFilters.price.includes('Under ₹10,000') ? 10000 :
-            selectedFilters.price.includes('₹10,000 - ₹20,000') ? 20000 :
-                selectedFilters.price.includes('₹20,000 - ₹50,000') ? 50000 : undefined) : undefined;
+    const priceRanges = usePriceRanges();
+    const selectedRange = priceRanges.find(r => r.name === selectedFilters.price?.[0]);
+    const minPrice = selectedRange?.min;
+    const maxPrice = selectedRange?.max;
 
     const sortParam = sortBy === 'price-low' ? 'price' : sortBy === 'price-high' ? '-price' : '-createdAt';
 

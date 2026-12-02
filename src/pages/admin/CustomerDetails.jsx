@@ -42,8 +42,8 @@ const AdminCustomerDetails = () => {
                     <span className="rotate-180 text-lg block transition-transform group-hover:scale-110">➜</span>
                 </Link>
                 <div>
-                    <h1 className="font-heading text-3xl text-light">{customer.name}</h1>
-                    <p className="text-sm text-light/60">Customer ID: {customer._id}</p>
+                    <h1 className="font-heading text-2xl md:text-3xl text-light break-words">{customer.name}</h1>
+                    <p className="text-sm text-light/60 break-all">Customer ID: {customer._id}</p>
                 </div>
             </div>
 

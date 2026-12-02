@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useGetAttributesQuery } from '../../store/api/attributeApiSlice';
+import { getPriceRanges } from '../../utils/priceRanges';
 
 const FilterSidebar = ({ selectedFilters, onFilterChange, isOpen, onClose, hideCategories = false }) => {
     const { data: attributesData, isLoading } = useGetAttributesQuery();
@@ -36,13 +37,14 @@ const FilterSidebar = ({ selectedFilters, onFilterChange, isOpen, onClose, hideC
         {
             id: 'price',
             label: 'Price',
-            options: ['Under ₹10,000', '₹10,000 - ₹20,000', '₹20,000 - ₹50,000', 'Above ₹50,000']
+            options: getPriceRanges(attributes).map(r => r.name)
         },
-        {
-            id: 'color',
-            label: 'Color',
-            options: (attributes.colors || []).map(c => c.name)
-        },
+        // Color filter hidden for now - uncomment to bring it back
+        // {
+        //     id: 'color',
+        //     label: 'Color',
+        //     options: (attributes.colors || []).map(c => c.name)
+        // },
         {
             id: 'material',
             label: 'Material',

@@ -273,12 +273,12 @@ const ProductForm = ({ initialData, onSubmit, title }) => {
                                     required
                                     value={formData.name}
                                     onChange={handleChange}
-                                    placeholder="e.g. Diamond Solitaire Ring"
+                                    placeholder="e.g. Herbal Hair Growth Oil"
                                     error={errors.name}
                                 />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-xs uppercase tracking-wider text-light/60 mb-2">
                                         Price (₹) <span className="text-red-500 ml-1">*</span>
@@ -499,6 +499,33 @@ const ProductForm = ({ initialData, onSubmit, title }) => {
                                     onClick={() => navigate('/admin/attributes', { state: { tab: 'subCategories' } })}
                                     className="p-3 bg-white/5 border border-white/10 rounded-sm hover:bg-primary hover:text-dark transition-colors text-light/60 mb-[1px]"
                                     title="Manage Sub Categories"
+                                >
+                                    <Icons.Plus className="w-4 h-4" />
+                                </button>
+                            </div>
+
+                            <div className="flex gap-2 items-end">
+                                <div className="flex-1">
+                                    <label className="block text-xs uppercase tracking-wider text-light/60 mb-2">Occasion</label>
+                                    <Select
+                                        name="occasion"
+                                        value={formData.attributes?.occasion || ''}
+                                        onChange={(e) => {
+                                            const occasion = e.target.value === 'none' ? '' : e.target.value;
+                                            setFormData(prev => ({ ...prev, attributes: { ...prev.attributes, occasion } }));
+                                        }}
+                                        placeholder="Select Occasion"
+                                        options={[
+                                            { value: 'none', label: 'None' },
+                                            ...(attributes.occasions || []).map(o => ({ value: o.name, label: o.name }))
+                                        ]}
+                                    />
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/admin/attributes', { state: { tab: 'occasions' } })}
+                                    className="p-3 bg-white/5 border border-white/10 rounded-sm hover:bg-primary hover:text-dark transition-colors text-light/60 mb-[1px]"
+                                    title="Manage Occasions"
                                 >
                                     <Icons.Plus className="w-4 h-4" />
                                 </button>

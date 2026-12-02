@@ -4,6 +4,7 @@ import PageHeader from '../components/layout/PageHeader';
 import FilterSidebar from '../components/common/FilterSidebar';
 import { useGetPageQuery } from '../store/api/contentApiSlice';
 import { useGetProductsQuery } from '../store/api/productApiSlice';
+import { usePriceRanges } from '../hooks/usePriceRanges';
 import ProductCard from '../components/ui/ProductCard';
 import SEO from '../components/common/SEO';
 import { usePrice } from '../hooks/usePrice';
@@ -14,6 +15,7 @@ const SearchResults = () => {
     const [selectedFilters, setSelectedFilters] = useState({});
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const { format } = usePrice();
+    const priceRanges = usePriceRanges();
 
 
     // API State - using RTK Query
@@ -67,18 +69,17 @@ const SearchResults = () => {
                 if (values && values.length > 0) {
                     // Handle Price Ranges
                     if (key === 'price') {
-                        const priceMatch = values.some(range => {
-                            if (range === 'Under ₹10,000') return product.price < 10000;
-                            if (range === '₹10,000 - ₹20,000') return product.price >= 10000 && product.price <= 20000;
-                            if (range === '₹20,000 - ₹50,000') return product.price > 20000 && product.price <= 50000;
-                            if (range === 'Above ₹50,000') return product.price > 50000;
-                            return false;
+                        const priceMatch = values.some(label => {
+                            const range = priceRanges.find(r => r.name === label);
+                            if (!range) return false;
+                            return product.price >= range.min && (range.max === undefined || product.price <= range.max);
                         });
                         if (!priceMatch) return false;
                     }
                     // Handle exact matches (color, material, etc.)
-                    else if (!product[key] || !values.includes(product[key])) {
-                        return false;
+                    else {
+                        const productValue = product[key] || product.attributes?.[key];
+                        if (!productValue || !values.includes(productValue)) return false;
                     }
                 }
             }

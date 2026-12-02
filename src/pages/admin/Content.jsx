@@ -1089,7 +1089,7 @@ const AdminContent = () => {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-white/10 mb-8 overflow-x-auto whitespace-nowrap no-scrollbar pb-1">
+            <div className="flex flex-wrap border-b border-white/10 mb-8 whitespace-nowrap pb-1">
                 {['Hero', 'Testimonials', 'Social Feed', 'Home Content', 'Social Links', 'Interface', 'Policies', 'FAQ', 'About', 'Legal Pages', 'System Pages'].map((tab) => {
                     const tabKey = tab.toLowerCase().replace(' ', '');
                     const isActive = activeTab === tabKey || 
@@ -2203,7 +2203,7 @@ const AdminContent = () => {
                                     rows="5"
                                     value={policiesForm.care || ''}
                                     onChange={(e) => setPoliciesForm({ ...policiesForm, care: e.target.value })}
-                                    placeholder="Enter general jewelry care instructions (supports bullet points on each line)..."
+                                    placeholder="Enter general hair care product instructions (supports bullet points on each line)..."
                                 />
                                 <p className="text-[11px] text-light/40">Tip: Enter each point on a new line (e.g. starting with • or -) to show as formatted bullet points on product pages.</p>
                             </div>
@@ -2385,7 +2385,7 @@ const AdminContent = () => {
                     activeTab === 'legalpages' && (
                         <div className="space-y-6">
                             {/* Page Selector */}
-                            <div className="flex gap-4 mb-6">
+                            <div className="flex flex-wrap gap-4 mb-6">
                                 <div className="w-64">
                                     <Select
                                         value={activeLegalPage}
@@ -2586,7 +2586,7 @@ const AdminContent = () => {
                                     <h2 className="text-xl font-heading text-light">System Pages Configuration</h2>
                                     <p className="text-light/50 text-sm">Manage header content and SEO for standard site pages.</p>
                                 </div>
-                                <div className="flex gap-4">
+                                <div className="flex flex-wrap gap-4">
                                     <Select
                                         className="min-w-[200px]"
                                         value={activeSystemPage}
@@ -2634,7 +2634,7 @@ const AdminContent = () => {
                                             <label className="text-xs text-light/70 uppercase">Subtitle</label>
                                             <Textarea
                                                 rows="3"
-                                                placeholder="e.g. Explore the finest jewelry..."
+                                                placeholder="e.g. Explore our herbal hair care..."
                                                 value={systemPagesForm.subtitle}
                                                 onChange={(e) => handleSystemPageChange('subtitle', e.target.value)}
                                             />
@@ -2747,9 +2747,9 @@ const AdminContent = () => {
 
                             {activeSystemPage === 'care-guide' && (
                                 <div className="bg-dark-paper border border-white/10 rounded-lg p-6">
-                                    <div className="flex justify-between items-center mb-6 border-b border-white/5 pb-2">
+                                    <div className="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-white/5 pb-2">
                                         <h3 className="text-lg text-primary font-bold">Care Guide Sections</h3>
-                                        <div className="flex gap-4">
+                                        <div className="flex flex-wrap gap-4">
                                             <button onClick={handleAddCareSection} className="text-xs text-primary border border-primary px-3 py-1 rounded hover:bg-primary hover:text-dark transition-colors">Add Section</button>
                                             <button onClick={handleSaveCareGuide} disabled={isUpdatingPage} className="bg-primary text-dark font-bold text-xs px-4 py-1 rounded hover:bg-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                                 {isUpdatingPage ? 'Saving...' : 'Save Content'}
@@ -2770,7 +2770,7 @@ const AdminContent = () => {
                                                     <div className="space-y-4">
                                                         <Input
                                                             type="text"
-                                                            placeholder="Section Title (e.g., Gold Jewellery)"
+                                                            placeholder="Section Title (e.g., Hair Oils)"
                                                             className="font-serif text-xl"
                                                             value={section.title}
                                                             onChange={(e) => handleCareSectionChange(sIndex, 'title', e.target.value)}

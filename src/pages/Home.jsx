@@ -34,7 +34,7 @@ const Home = () => {
         <>
             <SEO
                 title={pageData?.seo?.title || "Home"}
-                description={pageData?.seo?.description || "Clarysays offers a curated catalog of dark luxury jewelry, crafted for moments of elegance."}
+                description={pageData?.seo?.description || "Clarysays offers herbal hair oils and hair care products made with natural ingredients for healthy, beautiful hair."}
             />
             <div id="hero"><Hero /></div>
             <div id="trustbadges"><TrustBarriers /></div>

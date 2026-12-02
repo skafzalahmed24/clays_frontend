@@ -336,7 +336,7 @@ const AdminSettings = () => {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-white/10 mb-8 overflow-x-auto pb-1 gap-2">
+            <div className="flex flex-wrap border-b border-white/10 mb-8 pb-1 gap-2">
                 {['General', 'Location', 'Shipping', 'Payment', 'Preferences'].map((tab) => (
                     <button
                         key={tab}
@@ -490,7 +490,7 @@ const AdminSettings = () => {
                                             <Input
                                                 value={addr.line1}
                                                 onChange={(e) => handleAddressChange(index, 'line1', e.target.value)}
-                                                placeholder="e.g. 123 Jewelry Lane"
+                                                placeholder="e.g. 123 Herbal Way"
                                             />
                                         </div>
                                         <div className="md:col-span-2">

@@ -8,6 +8,7 @@ import Select from '../components/ui/Select';
 import SEO from '../components/common/SEO';
 
 import { useGetProductsQuery } from '../store/api/productApiSlice';
+import { usePriceRanges } from '../hooks/usePriceRanges';
 import { useGetPageQuery } from '../store/api/contentApiSlice';
 import { usePrice } from '../hooks/usePrice';
 
@@ -38,16 +39,10 @@ const Shop = () => {
     }, [categoryFilter, subCategoryFilter]);
 
     // Derived filters for API
-    const minPrice = selectedFilters.price?.length ?
-        (selectedFilters.price.includes('Under ₹10,000') ? 0 :
-            selectedFilters.price.includes('₹10,000 - ₹20,000') ? 10000 :
-                selectedFilters.price.includes('₹20,000 - ₹50,000') ? 20000 :
-                    selectedFilters.price.includes('Above ₹50,000') ? 50000 : undefined) : undefined;
-
-    const maxPrice = selectedFilters.price?.length ?
-        (selectedFilters.price.includes('Under ₹10,000') ? 10000 :
-            selectedFilters.price.includes('₹10,000 - ₹20,000') ? 20000 :
-                selectedFilters.price.includes('₹20,000 - ₹50,000') ? 50000 : undefined) : undefined;
+    const priceRanges = usePriceRanges();
+    const selectedRange = priceRanges.find(r => r.name === selectedFilters.price?.[0]);
+    const minPrice = selectedRange?.min;
+    const maxPrice = selectedRange?.max;
 
     // Sort Mapping
     const sortParam = sortBy === 'price-low' ? 'price' : sortBy === 'price-high' ? '-price' : '-createdAt';
